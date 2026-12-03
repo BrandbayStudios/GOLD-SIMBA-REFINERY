@@ -7,7 +7,18 @@
   const chipsBox = root.querySelector('[data-chat-chips]');
   const form = root.querySelector('[data-chat-form]');
   const input = root.querySelector('[data-chat-input]');
+  const nudge = document.querySelector('[data-chat-nudge]');
   let started = false;
+
+  // Remembers (for this visit only) that the visitor dismissed the invitation. Storage may be blocked.
+  const seen = () => { try { return sessionStorage.getItem('bb-chat-nudge') === '1'; } catch { return false; } };
+  const markSeen = () => { try { sessionStorage.setItem('bb-chat-nudge', '1'); } catch { /* ignore */ } };
+  function hideNudge() {
+    if (!nudge) return;
+    nudge.hidden = true;
+    toggle.classList.remove('is-calling');
+    markSeen();
+  }
 
   const safeHref = (href) => typeof href === 'string' && (href.startsWith('/') || href.startsWith('https://') || href.startsWith('tel:'));
 
@@ -72,12 +83,26 @@
   }
 
   function setOpen(open) {
+    if (open) hideNudge();
     root.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     if (open) { start(); input.focus(); }
   }
 
   toggle.addEventListener('click', () => setOpen(root.hidden));
+  if (nudge) {
+    nudge.querySelector('[data-chat-nudge-open]').addEventListener('click', () => setOpen(true));
+    nudge.querySelector('[data-chat-nudge-close]').addEventListener('click', hideNudge);
+    if (!seen()) {
+      // Invite the visitor a few seconds after the page loads, then stop pulsing after a while.
+      setTimeout(() => {
+        if (!root.hidden || seen()) return;
+        nudge.hidden = false;
+        toggle.classList.add('is-calling');
+        setTimeout(() => toggle.classList.remove('is-calling'), 20000);
+      }, 6000);
+    }
+  }
   root.querySelector('[data-chat-close]').addEventListener('click', () => { setOpen(false); toggle.focus(); });
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setOpen(false); toggle.focus(); } });
   form.addEventListener('submit', (e) => {

@@ -539,3 +539,9 @@ test('chat assistant gives the opening hours', async () => {
   }
   assert.match((await ask('phone number')).text, /24\/7/);
 });
+
+test('chat invitation is on every page and starts hidden', async () => {
+  const page = await (await fetch(`${base}/about`)).text();
+  assert.match(page, /data-chat-nudge hidden/);
+  assert.match(page, /Ask me about prices, courses and quotes/);
+});
