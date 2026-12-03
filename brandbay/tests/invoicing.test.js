@@ -107,13 +107,13 @@ test('full workflow: request → quotation → invoice → payment → receipt, 
   const client = browser();
   await client.register('Mwila Banda', 'mwila@test.local');
   await client.get('/apply');
-  await client.post('/apply', { name: 'Mwila Banda', email: 'mwila@test.local', service: 'Graphic Design & Brand Identity — Logo Design' });
+  await client.post('/apply', { name: 'Mwila Banda', email: 'mwila@test.local', service: 'Branding & Creative Design — Logo design and redesign' });
   const request = get("SELECT * FROM service_requests WHERE email = 'mwila@test.local'");
 
   const admin = browser();
   await admin.login('admin@test.local', 'admin-password');
 
-  // Set a bank account and a Logo Design price.
+  // Set a bank account and a logo design price.
   const bank = get("SELECT id FROM payment_accounts WHERE type = 'bank'");
   await admin.get('/admin/invoices/settings');
   const settingsRes = await admin.post('/admin/invoices/settings', {
@@ -123,17 +123,17 @@ test('full workflow: request → quotation → invoice → payment → receipt, 
     default_currency: 'ZMW', default_tax: String(invoicing.defaultTax().id),
   });
   assert.equal(settingsRes.status, 302);
-  const logo = get("SELECT * FROM service_items WHERE name = 'Logo Design'");
+  const logo = get("SELECT * FROM service_items WHERE name = 'Logo design and redesign'");
   await admin.get('/admin/invoices/catalog');
   await admin.post('/admin/invoices/catalog', {
-    [`item.${logo.id}.name`]: 'Logo Design', [`item.${logo.id}.unit`]: 'per project', [`item.${logo.id}.price`]: '2500', [`item.${logo.id}.tax_id`]: String(logo.tax_id),
+    [`item.${logo.id}.name`]: 'Logo design and redesign', [`item.${logo.id}.unit`]: 'per project', [`item.${logo.id}.price`]: '2500', [`item.${logo.id}.tax_id`]: String(logo.tax_id),
   });
   assert.equal(get('SELECT price FROM service_items WHERE id = ?', logo.id).price, 2500);
 
   // The quotation form is pre-filled from the request with the catalogue price.
   const form = await admin.get(`/admin/invoices/new?type=quotation&request=${request.id}`);
   assert.equal(form.status, 200);
-  assert.match(form.text, /value="Logo Design"/);
+  assert.match(form.text, /value="Logo design and redesign"/);
   assert.match(form.text, /name="item_price" value="2500"/);
   assert.match(form.text, /value="Mwila Banda"/);
 
@@ -142,7 +142,7 @@ test('full workflow: request → quotation → invoice → payment → receipt, 
     type: 'quotation', number: invoicing.nextNumber('quotation').number, status: 'sent', request_id: String(request.id),
     user_id: String(get("SELECT id FROM users WHERE email = 'mwila@test.local'").id),
     client_name: 'Mwila Banda', client_email: 'mwila@test.local', issue_date: '2026-10-01', due_date: '2026-10-31', currency: 'ZMW',
-    item_category: ['Graphic Design & Brand Identity', ''], item_name: ['Logo Design', 'Brand guidelines PDF'], item_description: ['', ''],
+    item_category: ['Branding & Creative Design', ''], item_name: ['Logo design and redesign', 'Brand guidelines PDF'], item_description: ['', ''],
     item_qty: ['1', '1'], item_unit: ['per project', ''], item_price: ['2500', '500'], item_discount: ['0', '0'],
     item_tax_id: [String(vat.id), String(vat.id)], discount_percent: '0', show_deposit: '1', deposit_percent: '70',
     account_ids: String(bank.id), notes: '', terms: 'Valid 30 days.',

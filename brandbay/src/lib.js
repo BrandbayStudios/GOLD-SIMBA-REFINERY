@@ -89,6 +89,17 @@ function clean(v, max = 5000) {
   return String(v ?? '').trim().slice(0, max);
 }
 
+// The studio's six divisions, keyed by service page slug.
+const DIVISIONS = {
+  'graphic-design-brand-identity': 'Creative Studio',
+  'printing-artistry': 'PrintWorks',
+  'technological-solutions': 'Digital Studio',
+  'digital-advertising-marketing': 'GrowthLab',
+  'compliance-business-registration': 'Business Desk',
+  'ict-technical-support': 'TechWorks',
+};
+const divisionOf = (slug) => DIVISIONS[slug] || '';
+
 // Service card photo: /media/services/<slug>.webp when it exists, otherwise a generic studio photo.
 const serviceImageCache = new Map();
 function serviceImage(slug) {
@@ -152,6 +163,7 @@ module.exports = {
   clean,
   getSettings,
   serviceImage,
+  divisionOf,
   thumb,
   asset,
   setSetting,

@@ -70,7 +70,7 @@ test('public pages render with seeded content', async () => {
   const home = await b.get('/');
   assert.equal(home.status, 200);
   assert.match(home.text, /Engineered to Win/);
-  assert.match(home.text, /Graphic Design &amp; Brand Identity/);
+  assert.match(home.text, /Branding &amp; Creative Design/);
   assert.match(home.text, /Eugine Mavunga/);
   for (const url of ['/about', '/services', '/services/printing-artistry', '/projects', '/projects/altura', '/gallery', '/contact', '/apply', '/store', '/terms', '/sitemap.xml']) {
     assert.equal((await b.get(url)).status, 200, url);
@@ -109,7 +109,7 @@ test('service request → client account → quote → acceptance', async () => 
   const form = new FormData();
   form.set('name', 'Jane Client');
   form.set('email', 'jane@test.local');
-  form.set('service', 'Graphic Design & Brand Identity — Logo Design');
+  form.set('service', 'Branding & Creative Design — Logo design and redesign');
   form.set('budget', 'K1,000 – K5,000');
   form.set('description', 'A logo for my bakery.');
   form.set('attachment', new Blob(['%PDF-1.4 brief'], { type: 'application/pdf' }), 'brief.pdf');
@@ -267,8 +267,8 @@ test('SEO: titles, canonical, robots, structured data, sitemap', async () => {
   assert.equal(org.hasOfferCatalog.itemListElement.length, 6);
 
   const service = await b.get('/services/graphic-design-brand-identity');
-  assert.match(service.text, /<title>Graphic Design &amp; Brand Identity in Lusaka, Zambia \| BrandBay<\/title>/);
-  assert.match(service.text, /designs logos and complete brand identities/);
+  assert.match(service.text, /<title>Branding &amp; Creative Design in Lusaka, Zambia \| BrandBay<\/title>/);
+  assert.match(service.text, /designs logos, complete brand identities/);
   const types = ld(service.text)['@graph'].map((n) => n['@type']);
   assert.ok(types.includes('Service') && types.includes('BreadcrumbList'));
 
@@ -475,7 +475,8 @@ test('admin login reset sets the contact email and a new password once', async (
 
 test('courses page lists every course and enrolment lands as a request', async () => {
   const html = await (await fetch(`${base}/courses`)).text();
-  for (const name of ['Graphic Design Basics', 'Build Your First Website', 'Cyber Safety for Everyone', 'Social Media Management']) assert.ok(html.includes(name), name);
+  for (const name of ['Graphic Design Basics', 'Build Your First Website', 'Cyber Safety for Everyone', 'Social Media Management', 'IT Support Fundamentals', 'Networking Basics', 'Intro to Software Development', 'UX Design Basics', 'Project Management Essentials']) assert.ok(html.includes(name), name);
+  assert.match(html, /TechWorks/);
   assert.match(html, /K1,200/);
   assert.match(html, /href="\/apply\?course=graphic-design-basics"/);
   const apply = await (await fetch(`${base}/apply?course=graphic-design-basics`)).text();
@@ -490,7 +491,7 @@ test('courses page lists every course and enrolment lands as a request', async (
 
 test('team training page lists the one-week workshops and a quote request becomes a lead', async () => {
   const html = await (await fetch(`${base}/team-training?w=cyber-awareness-week`)).text();
-  for (const name of ['Cyber Security Awareness Week', 'Digital Skills for Staff Week', 'Design and Branding Week']) assert.ok(html.includes(name), name);
+  for (const name of ['Cyber Security Awareness Week', 'IT Support and Networking Week', 'Project Management Week', 'Digital Skills for Staff Week', 'Design and Branding Week']) assert.ok(html.includes(name), name);
   assert.match(html, /name="w_cyber-awareness-week" value="1" checked/);
   assert.match(await (await fetch(`${base}/sitemap.xml`)).text(), /\/team-training</);
   const b = browser();

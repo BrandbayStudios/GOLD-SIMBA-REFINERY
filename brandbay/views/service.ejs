@@ -5,6 +5,7 @@
     <div class="service-hero">
       <div class="service-icon lg"><%- include('partials/icon', { name: service.icon }) %></div>
       <div>
+        <% if (lib.divisionOf(service.slug)) { %><p class="service-division"><%= lib.divisionOf(service.slug) %></p><% } %>
         <h1><%= service.name %></h1>
         <% if (service.tagline) { %><p class="lead"><%= service.tagline %></p><% } %>
       </div>
@@ -23,7 +24,7 @@
     </div>
     <aside class="card card-dark sticky">
       <h3>Ready to start?</h3>
-      <p>Apply for <%= service.name.toLowerCase() %> and we’ll send you a tailored quote. Work starts on a 70% deposit with 30% on completion.</p>
+      <p>Apply for <%= service.name %> and we’ll send you a tailored quote. Work starts on a 70% deposit with 30% on completion.</p>
       <a class="btn btn-gold btn-block" href="/apply?service=<%= service.slug %>">Apply for this service</a>
       <a class="btn btn-ghost btn-block" href="/contact">Ask a question</a>
     </aside>

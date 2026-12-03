@@ -3,6 +3,7 @@
     <img src="<%= lib.serviceImage(service.slug) %>" alt="" loading="lazy">
   </a>
   <div class="service-tile-body">
+    <% if (lib.divisionOf(service.slug)) { %><p class="service-division"><%= lib.divisionOf(service.slug) %></p><% } %>
     <% const tileTag = locals.headingTag === 'h2' ? 'h2' : 'h3'; %><<%= tileTag %> class="service-tile-title"><a href="/services/<%= service.slug %>"><%= service.name %></a></<%= tileTag %>>
     <% if (service.tagline) { %><p class="service-tile-tag"><%= service.tagline %></p><% } %>
     <ul>

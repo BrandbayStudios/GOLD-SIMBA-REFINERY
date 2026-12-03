@@ -583,3 +583,5 @@ html, body { overflow-x: clip; }
 @keyframes nudge-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } }
 @media (prefers-reduced-motion: reduce) { .chat-toggle.is-calling, .chat-nudge { animation: none; } }
 @media (max-width: 520px) { .chat-nudge { right: 78px; bottom: 90px; } }
+
+.service-division{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold,#E3B400);margin:0 0 .35rem}

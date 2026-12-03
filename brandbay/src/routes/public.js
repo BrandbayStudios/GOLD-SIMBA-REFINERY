@@ -98,8 +98,8 @@ router.get('/chat', chatLimiter, (req, res) => {
 
 router.get('/courses', (req, res) => {
   res.render('courses', {
-    title: 'Short Courses in Design, Web and Digital Skills',
-    description: 'Short courses in Lusaka: graphic design, branding, website building, computer skills, social media, digital marketing and cyber safety. Small classes and a BrandBay certificate.',
+    title: 'Short Courses in IT, Cyber Security, Software, Design and Marketing',
+    description: 'Short courses in Lusaka: cyber safety, IT support, networking, software development, UX, project management, design, branding and digital marketing. Small classes and a BrandBay certificate.',
     schema: [seo.breadcrumbs([['Courses', '/courses']])],
     groups: courses.categories(),
   });
@@ -107,7 +107,7 @@ router.get('/courses', (req, res) => {
 
 const trainingPage = (extra = {}) => ({
   title: 'Team Training for Institutions: 1-Week Workshops',
-  description: 'One-week workshops for institutions in Zambia: cyber security awareness, digital skills, communications, design, websites and digital marketing. We train your team and quote you a group price.',
+  description: 'One-week workshops for institutions in Zambia: cyber security awareness, IT support and networking, software testing and UX, project management, digital skills, websites, communications, design and digital marketing. We train your team and quote you a group price.',
   schema: [seo.breadcrumbs([['Courses', '/courses'], ['Team training', '/team-training']])],
   workshops: courses.WORKSHOPS,
   timelines: lib.TIMELINES,
@@ -164,8 +164,7 @@ router.get('/services', (req, res) => {
 
 const SHOWCASES = {
   'technological-solutions': { title: 'Websites we’ve built', categories: ['Website Design'], link: '/projects?category=Website%20Design', linkLabel: 'All websites' },
-  'printing-artistry': { title: 'Branding & print jobs', categories: ['T-Shirt Printing', 'Embroidery', 'Branded Merchandise', 'ID Cards & Badges', 'Business Cards', 'Flyers & Brochures', 'Vehicle Branding', 'Signage', 'Shopfront Branding', 'Pull-up Banners', 'Stickers & Labels'], link: '/projects', linkLabel: 'All projects' },
-  'service-event-branding': { title: 'Event & branding jobs', categories: ['Exhibitions & Events', 'Office Branding', 'Pull-up Banners', 'Signage', 'Vehicle Branding'], link: '/projects', linkLabel: 'All projects' },
+  'printing-artistry': { title: 'Branding & print jobs', categories: ['T-Shirt Printing', 'Embroidery', 'Branded Merchandise', 'ID Cards & Badges', 'Business Cards', 'Flyers & Brochures', 'Vehicle Branding', 'Signage', 'Shopfront Branding', 'Pull-up Banners', 'Stickers & Labels', 'Exhibitions & Events', 'Office Branding'], link: '/projects', linkLabel: 'All projects' },
 };
 
 function serviceShowcase(slug) {
@@ -174,6 +173,8 @@ function serviceShowcase(slug) {
   const items = all(`SELECT * FROM projects WHERE published = 1 AND category IN (${s.categories.map(() => '?').join(', ')}) ORDER BY sort_order, id LIMIT 6`, ...s.categories);
   return items.length ? { ...s, items } : null;
 }
+
+router.get('/services/service-event-branding', (req, res) => res.redirect(301, '/services/printing-artistry'));
 
 router.get('/services/:slug', (req, res, next) => {
   const service = get('SELECT * FROM service_categories WHERE slug = ? AND published = 1', req.params.slug);

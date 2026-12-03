@@ -82,7 +82,7 @@ const invoicing = require('../src/invoicing');
 
 const SETTINGS = {
   site_name: 'BrandBay Innovation Studios',
-  tagline: 'Brand | Build | Boost',
+  tagline: 'Creative. Digital. Technology.',
   hero_title: 'Where Bold Brands Are Engineered to Win.',
   hero_text:
     'At BrandBay Innovation Studios, we merge strategy, design, and digital innovation to build brands that command attention, influence markets, and scale with precision.',
@@ -103,70 +103,94 @@ const SETTINGS = {
 // Introductions for each service page (unique, location-specific copy for search engines and visitors).
 const SERVICE_INTROS = {
   'graphic-design-brand-identity':
-    'Your brand identity is the first thing customers judge. BrandBay Innovation Studios designs logos and complete brand identities for startups, SMEs, churches, schools and corporates in Lusaka and across Zambia — from naming and strategy to colour palettes, typography and brand guidelines your team can actually use.\n\nEvery identity starts with your market and your audience, so the result looks professional on a shop sign in Lusaka, a social media profile and a tender document alike.',
-  'digital-advertising-marketing':
-    'We help Zambian businesses turn online visibility into enquiries and sales. Our team plans and runs social media marketing on Facebook, Instagram, TikTok and LinkedIn, manages paid advertising campaigns, writes content, sets up email marketing and improves search engine optimisation (SEO) so customers in Lusaka and beyond can find you on Google.\n\nCampaigns are measured on reach, leads and revenue — not just likes.',
-  'technological-solutions':
-    'Modern businesses need modern systems. BrandBay designs and builds websites, web apps and e-commerce stores for Zambian businesses, sets up EPOS (point-of-sale) systems for shops and restaurants, and supplies IT hardware and support.\n\nWhether you need a simple company website, an online store that takes Mobile Money, or advice on the right digital tools for your business, we align the technology with your goals and budget.',
-  'service-event-branding':
-    'Professional presentation builds trust. We design company profiles, corporate documents, presentations, event posters and flyers, pull-up banners and motion graphics for businesses, NGOs, churches and events in Lusaka and the Copperbelt.\n\nFrom a launch event to a tender submission, every touchpoint is designed to look consistent and on-brand.',
-  'compliance-business-registration':
-    'Strong businesses are built on strong foundations. BrandBay helps entrepreneurs formalise their businesses in Zambia: company and business name registration with PACRA, supplier registration with ZPPA for government tenders, ZRA tax registration (TPIN), and professional business plans and proposals.\n\nWe handle the paperwork so you can focus on running your business — and we can design your brand at the same time.',
+    'Your brand is the first thing customers judge. Our Creative Studio in Lusaka designs logos, complete brand identities and the documents that carry them for startups, SMEs, churches, schools and corporates across Zambia, from strategy and positioning to company profiles, capability statements, packaging and pitch decks.\n\nEvery identity starts with your market and your audience, so it looks professional on a shop sign in Lusaka, a social media profile and a tender document alike.',
   'printing-artistry':
-    'Quality printing in Lusaka, designed and produced in one place. We print business cards, flyers and posters, pull-up banners, brochures and company profiles, stickers and labels, branded stationery and event materials.\n\nSend your own artwork or let our designers create it, and we will advise on paper, finishes and quantities so your print looks as good as it does on screen.',
+    'Quality printing in Lusaka, produced in the same place it is designed. PrintWorks prints business cards, flyers and posters, large-format banners, pull-up banners and exhibition displays, brochures and catalogues, stickers and labels, branded merchandise, event materials and signage.\n\nSend your own artwork or let our designers create it, and we will advise on paper, finishes and quantities so your print looks as good as it does on screen.',
+  'technological-solutions':
+    'Digital Studio designs and builds websites, e-commerce stores, web and mobile apps, USSD applications and custom business systems for Zambian organisations, with the databases, APIs, hosting and maintenance behind them.\n\nWhether you need a company website, an online store that takes Mobile Money, or a system that replaces paper records, we start from your goals and your budget and build something your team can run.',
+  'digital-advertising-marketing':
+    'GrowthLab helps Zambian businesses turn online visibility into enquiries and sales. We run social media on Facebook, Instagram and TikTok, manage Google Ads and paid campaigns, write content, send email campaigns and improve search engine optimisation (SEO) so customers in Lusaka and beyond can find you.\n\nCampaigns are measured on reach, leads and revenue, not just likes.',
+  'compliance-business-registration':
+    'Business Desk helps entrepreneurs and companies formalise and stay compliant in Zambia: PACRA business registration support, ZRA registration and compliance, NAPSA registration, ZPPA supplier registration, ZICTA-related support, plus the company profiles, proposals and tender documents that win work.\n\nWe handle the paperwork so you can run your business, and our other divisions can brand and equip it at the same time.',
+  'ict-technical-support':
+    'TechWorks keeps your organisation\u2019s technology running and secure. We troubleshoot and service computers, install and configure networks and servers, set up Microsoft 365 and email, plan backups and recovery, assess your IT infrastructure and security, and give remote support when something breaks.\n\nFrom a small office in Lusaka to a school or institution with many users, we advise on the right setup and support it afterwards.',
 };
 
 const SERVICES = [
   {
     slug: 'graphic-design-brand-identity',
-    name: 'Graphic Design & Brand Identity',
-    tagline: 'We craft brands that communicate clarity and dominance.',
-    items: ['Logo Design', 'Brand Strategy', 'Corporate Branding', 'Product Branding', 'Visual Identity Systems', 'Brand Naming'],
+    name: 'Branding & Creative Design',
+    tagline: 'Brands that communicate clarity and authority.',
+    items: [
+      'Corporate branding and brand identity development', 'Logo design and redesign', 'Brand strategy and positioning',
+      'Business cards, letterheads and company stationery', 'Company profiles and capability statements', 'Brochures, flyers and catalogues',
+      'Posters, banners and promotional graphics', 'Packaging and product label design', 'Corporate presentations and pitch decks',
+      'Social media graphics and visual content', 'Brand guidelines and brand manuals',
+    ],
     closing: 'Your brand must speak before you do.',
     icon: 'pen',
   },
   {
-    slug: 'digital-advertising-marketing',
-    name: 'Digital Advertising & Marketing',
-    tagline: 'We turn visibility into revenue.',
-    items: ['Search Engine Optimization (SEO)', 'Social Media Marketing', 'Email Marketing', 'Content Strategy', 'Paid Campaign Management'],
-    closing: 'Performance is measured. Growth is intentional.',
-    icon: 'megaphone',
+    slug: 'printing-artistry',
+    name: 'Printing & Production',
+    tagline: 'Quality printing, designed and produced in one place.',
+    items: [
+      'Large-format printing', 'Pull-up banners and exhibition displays', 'Posters and flyers printing', 'Business cards and corporate stationery',
+      'Brochures, booklets and catalogues', 'Stickers and product labels', 'Paper branding and corporate merchandise',
+      'Event branding and promotional materials', 'Signage and advertising materials',
+    ],
+    closing: 'Quality you can hold in your hands.',
+    icon: 'printer',
   },
   {
     slug: 'technological-solutions',
-    name: 'Technological Solutions',
-    tagline: 'Modern businesses require modern systems.',
-    items: ['Website & App Design', 'E-commerce Platforms', 'EPOS Setup', 'IT Hardware & System Support', 'Digital Infrastructure Consulting'],
+    name: 'Web, Software & Digital Solutions',
+    tagline: 'Websites, apps and systems that work for your business.',
+    items: [
+      'Professional website design and development', 'E-commerce website development', 'Web application development',
+      'Custom business management systems', 'Database design and management', 'UI/UX design and prototyping', 'Mobile application development',
+      'USSD application development', 'Domain registration and web hosting', 'Cloud hosting and deployment', 'Website maintenance and support',
+      'Website security and optimization', 'API development and integration',
+    ],
     closing: 'We align technology with business objectives.',
     icon: 'code',
   },
   {
-    slug: 'service-event-branding',
-    name: 'Service & Event Branding',
-    tagline: 'Professional presentation builds trust and authority.',
-    items: ['Company Profile Design', 'Corporate Documents', 'Event Posters & Flyers', 'Pull-Up Banners', 'Motion Graphics'],
-    closing: 'Every touchpoint matters.',
-    icon: 'calendar',
+    slug: 'digital-advertising-marketing',
+    name: 'Digital Marketing & Communications',
+    tagline: 'We turn visibility into revenue.',
+    items: [
+      'Social media management', 'Social media strategy and campaign management', 'Facebook and Instagram advertising', 'TikTok marketing',
+      'Google Ads management', 'Search Engine Optimization (SEO)', 'Content creation and marketing', 'Email marketing', 'Digital brand positioning',
+      'Online reputation management', 'Marketing analytics and performance reporting', 'Business growth and lead-generation campaigns',
+    ],
+    closing: 'Performance is measured. Growth is intentional.',
+    icon: 'megaphone',
   },
   {
     slug: 'compliance-business-registration',
-    name: 'Compliance & Business Registration',
-    tagline: 'We help you formalize and structure your business properly.',
-    items: ['Business Registration (PACRA)', 'ZPPA Registration', 'ZRA Tax Registration', 'Business Plans & Proposals'],
+    name: 'Business & Corporate Support Services',
+    tagline: 'We help you formalise and structure your business properly.',
+    items: [
+      'PACRA business registration support', 'ZRA registration and compliance support', 'NAPSA registration support', 'ZPPA supplier registration support',
+      'ZICTA-related business support', 'Business documentation and company profiles', 'Business proposals and tender documentation',
+      'Digital business transformation consultancy', 'Business process automation', 'Corporate communication materials',
+    ],
     closing: 'Strong businesses are built on strong foundations.',
     icon: 'shield',
   },
   {
-    slug: 'printing-artistry',
-    name: 'Printing & Artistry Solutions',
-    tagline: 'Our printing services include:',
+    slug: 'ict-technical-support',
+    name: 'ICT & Technical Support Services',
+    tagline: 'Dependable technology for your people and your data.',
     items: [
-      'Business Cards', 'Flyers & Posters', 'Pull-Up Banners', 'Brochures & Company Profiles',
-      'Stickers & Labels', 'Event Branding Materials', 'Branded Documents & Stationery',
+      'Computer hardware and software troubleshooting', 'Computer maintenance and servicing', 'Network installation and configuration',
+      'Server installation and administration', 'IT infrastructure assessment', 'Data backup and recovery planning',
+      'Microsoft 365 configuration and support', 'Email configuration and migration', 'Remote ICT support',
+      'Cybersecurity assessment and basic security implementation', 'ICT consultancy and systems administration',
     ],
-    closing: 'Quality you can hold in your hands.',
-    icon: 'printer',
+    closing: 'Technology that works so your team can.',
+    icon: 'gear',
   },
 ];
 
@@ -785,6 +809,41 @@ function backfillContent() {
   }
   // The first release listed the email on a domain that does not exist (brandbaystudio.online, no "s").
   run("UPDATE settings SET value = 'info@brandbaystudios.online' WHERE key = 'email' AND value = 'info@brandbaystudio.online'");
+  // One-time: services reorganised into the studio's six divisions (Dec 2026). Existing pages keep their addresses.
+  if (!getSettings().content_services_v2) {
+    transaction(() => {
+      SERVICES.forEach((svc, i) => {
+        const row = get('SELECT id FROM service_categories WHERE slug = ?', svc.slug);
+        if (row) {
+          run('UPDATE service_categories SET name = ?, tagline = ?, intro = ?, items = ?, closing = ?, icon = ?, sort_order = ?, published = 1 WHERE id = ?',
+            svc.name, svc.tagline, SERVICE_INTROS[svc.slug], svc.items.join('\n'), svc.closing, svc.icon, i, row.id);
+        } else {
+          run('INSERT INTO service_categories (slug, name, tagline, intro, items, closing, icon, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            svc.slug, svc.name, svc.tagline, SERVICE_INTROS[svc.slug], svc.items.join('\n'), svc.closing, svc.icon, i);
+        }
+      });
+      const printing = get("SELECT id, name FROM service_categories WHERE slug = 'printing-artistry'");
+      const events = get("SELECT id FROM service_categories WHERE slug = 'service-event-branding'");
+      if (events && printing) {
+        run('UPDATE service_items SET category_id = ?, category_name = ? WHERE category_id = ?', printing.id, printing.name, events.id);
+        run("UPDATE service_categories SET published = 0, sort_order = 99 WHERE id = ?", events.id);
+      }
+      const tax = get('SELECT tax_id FROM service_items WHERE tax_id IS NOT NULL LIMIT 1');
+      for (const svc of SERVICES) {
+        const cat = get('SELECT id, name FROM service_categories WHERE slug = ?', svc.slug);
+        run('UPDATE service_items SET category_name = ? WHERE category_id = ?', cat.name, cat.id);
+        if (!get('SELECT 1 AS x FROM service_items LIMIT 1')) continue; // catalogue not created yet; it is built from these services
+        for (const name of svc.items) {
+          if (get('SELECT 1 AS x FROM service_items WHERE category_id = ? AND name = ?', cat.id, name)) continue;
+          const next = get('SELECT COALESCE(MAX(sort_order), 0) + 1 AS n FROM service_items').n;
+          run("INSERT INTO service_items (category_id, category_name, name, unit, price, tax_id, sort_order) VALUES (?, ?, ?, 'per project', 0, ?, ?)",
+            cat.id, cat.name, name, tax ? tax.tax_id : null, next);
+        }
+      }
+      run("UPDATE settings SET value = 'Creative. Digital. Technology.' WHERE key = 'tagline' AND value = 'Brand | Build | Boost'");
+      setSetting('content_services_v2', '1');
+    });
+  }
   // One-time: add the packages to databases created before them.
   if (!getSettings().content_packages_v1) {
     transaction(() => { insertPackages(); setSetting('content_packages_v1', '1'); });

@@ -362,7 +362,7 @@ function taxIdFor(item, taxList) {
 
 // ---------------------------------------------------------------- defaults
 
-const SUB_SERVICE_UNITS = { 'Printing & Artistry Solutions': 'per unit' };
+const SUB_SERVICE_UNITS = { 'Printing & Production': 'per unit', 'Printing & Artistry Solutions': 'per unit' };
 
 function ensureDefaults() {
   transaction(() => {

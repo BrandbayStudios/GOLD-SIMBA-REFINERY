@@ -11,11 +11,12 @@ const INTENTS = [
   { id: 'certificate', words: [/certificate/, /accredit/, /\bteveta\b/, /\bzaqa\b/] },
   { id: 'packages', words: [/\bpackages?\b/, /\bpric(e|es|ing)\b/, /how much/, /\bcost\b/, /\brates?\b/, /\bcheap/, /\bafford/] },
   { id: 'quote', words: [/\bquote\b/, /\bestimate\b/, /\bbudget\b/, /get started/, /start a project/, /\bhire\b/, /\border\b/] },
+  { id: 'ict', words: [/\bit support\b/, /\bnetwork(ing|s)?\b/, /\bserver/, /microsoft 365|office 365|\bm365\b/, /\bbackups?\b/, /\bcyber/, /troubleshoot/, /computer (repair|fix|maintenance|servicing)/, /wi-?fi/, /\bsecurity\b/, /\bict\b/, /\bhelp desk\b/, /\bemail (setup|migration)/] },
   { id: 'logo', words: [/\blogos?\b/, /brand(ing)? identity/, /\bbrand(ing)?\b/, /\bletterhead/, /business cards?/] },
-  { id: 'website', words: [/\bwebsites?\b/, /\bweb\b/, /\bwebsite design\b/, /\bdomain\b/, /\bhosting\b/, /online store|e-?commerce|\bapp\b/] },
-  { id: 'social', words: [/social media/, /\bfacebook\b/, /\binstagram\b/, /\btiktok\b/, /\bseo\b/, /\bads?\b/, /advertis/, /marketing/] },
+  { id: 'website', words: [/\bwebsites?\b/, /\bweb\b/, /\bwebsite design\b/, /\bdomain\b/, /\bhosting\b/, /online store|e-?commerce|\bapps?\b/, /\bussd\b/, /\bsoftware\b/, /\bapi\b/, /\bdatabase/, /mobile app/, /\bsystem\b/] },
+  { id: 'social', words: [/social media/, /\bfacebook\b/, /\binstagram\b/, /\btiktok\b/, /\bseo\b/, /\bads?\b/, /advertis/, /marketing/, /google ads/] },
   { id: 'print', words: [/\bprint(ing)?\b/, /t-?shirts?/, /\bbanners?\b/, /\bflyers?\b/, /\bstickers?\b/, /signage|\bsigns?\b/, /vehicle|wrap/, /\bid cards?\b/, /embroider/] },
-  { id: 'registration', words: [/\bpacra\b/, /\bzra\b/, /\bzppa\b/, /register (a |my )?(company|business)/, /company registration/, /\btax\b/, /compliance/] },
+  { id: 'registration', words: [/\bpacra\b/, /\bzra\b/, /\bzppa\b/, /register (a |my )?(company|business)/, /company registration/, /\btax\b/, /compliance/, /\bnapsa\b/, /\bzicta\b/, /tender/, /supplier registration/] },
   { id: 'payment', words: [/\bpay(ment|ments)?\b/, /deposit/, /mobile money|\bmtn\b|airtel|zamtel/, /\binvoice\b/, /\bbank\b/] },
   { id: 'timeline', words: [/how long/, /turnaround/, /deliver/, /\bdays?\b/, /\bweeks?\b/, /\bdeadline\b/, /\bfast\b/, /\burgent/] },
   { id: 'hours', words: [/\bopen(ing)?\b/, /\bhours?\b/, /\bclos(e|ed|ing)\b/, /what time/, /24\/?7/, /\b(sunday|saturday|monday|weekends?)\b/, /working hours/] },
@@ -58,20 +59,23 @@ function reply(question, settings = {}) {
       return { text: 'The quickest way is our instant quote estimator: tick what you need and see a starting price. You can also send a full request and we will confirm the final quote.', links: [{ label: 'Instant quote', href: '/quote' }, { label: 'Apply for a service', href: '/apply' }], chips: ['Packages and prices', 'Contact us'] };
     case 'logo':
       return { text: 'Yes, we design logos and complete brand identities: logo, colours, fonts, business cards, letterheads and brand guidelines. Our packages start from K1,500.', links: [{ label: 'Packages', href: '/packages' }, { label: 'See our work', href: '/projects' }], chips: ['Packages and prices', 'Get a quote'] };
+    case 'ict':
+      return { text: 'Our TechWorks team does computer troubleshooting and servicing, network and server setup, Microsoft 365 and email, backups, IT infrastructure and security assessments, and remote support.', links: [{ label: 'ICT & technical support', href: '/services/ict-technical-support' }, { label: 'Apply for support', href: '/apply?service=ict-technical-support' }], chips: ['Short courses', 'Get a quote', 'Contact us'] };
     case 'website':
-      return { text: 'We design and build websites, online stores and web apps for Zambian businesses. Typical delivery is 1 to 4 weeks. Domain and hosting can be arranged for you.', links: [{ label: 'Websites we have built', href: '/projects?category=Website%20Design' }, { label: 'Instant quote', href: '/quote' }], chips: ['Packages and prices', 'Get a quote'] };
+      return { text: 'Digital Studio builds websites, online stores, web and mobile apps, USSD applications and custom business systems, with domain, hosting and support. Typical websites take 1 to 4 weeks.', links: [{ label: 'Websites we have built', href: '/projects?category=Website%20Design' }, { label: 'Instant quote', href: '/quote' }], chips: ['Packages and prices', 'Get a quote'] };
     case 'social':
       return { text: 'We set up and manage social media pages, design posts, run ads and improve search visibility (SEO). Tell us your goals and we will recommend a plan.', links: [{ label: 'Services', href: '/services' }, { label: 'Instant quote', href: '/quote' }], chips: ['Packages and prices', 'Contact us'] };
     case 'print':
       return { text: 'We print and brand T-shirts, embroidery, ID cards, business cards, flyers, banners, stickers, shopfronts and vehicles. Printing is quoted separately, so send us what you need.', links: [{ label: 'Printing work', href: '/services/printing-artistry' }, { label: 'Get a quote', href: '/apply' }], chips: ['How do I pay?', 'Contact us'] };
     case 'registration':
-      return { text: 'Yes, we help with business registration and compliance such as PACRA, ZRA and ZPPA. Contact us with what you need and we will guide you.', links: contactLinks, chips: ['Get a quote'] };
+      return { text: 'Yes, our Business Desk helps with PACRA, ZRA, NAPSA, ZPPA and ZICTA-related support, plus company profiles, proposals and tender documents. Contact us with what you need and we will guide you.', links: contactLinks, chips: ['Get a quote'] };
     case 'courses': {
-      const lines = courses.COURSES.map((c) => `${c.name}: from ${lib.moneyShort(c.fee)} (${c.duration})`).join('\n');
-      return { text: `Our short courses in Lusaka:\n${lines}`, links: [{ label: 'All courses', href: '/courses' }], chips: ['Team training', 'Certificates', 'Contact us'] };
+      const lines = courses.categories().map((g) => `${g.name}: ${g.courses.map((c) => c.name).join(', ')}`).join('\n');
+      const min = Math.min(...courses.COURSES.map((c) => c.fee));
+      return { text: `Our short courses in Lusaka start from ${lib.moneyShort(min)}:\n${lines}`, links: [{ label: 'All courses', href: '/courses' }], chips: ['Team training', 'Certificates', 'Contact us'] };
     }
     case 'team':
-      return { text: 'We run one-week workshops for institutions: cyber security awareness, digital skills, communications, design and branding, websites and digital marketing. Choose your workshops and we send a group quote.', links: [{ label: 'Team training', href: '/team-training' }, { label: 'Get a team quote', href: '/team-training#quote' }], chips: ['Short courses', 'Certificates', 'Contact us'] };
+      return { text: 'We run one-week workshops for institutions: cyber security awareness, IT support and networking, software testing and UX, project management, digital skills, websites, communications, design and digital marketing. Choose your workshops and we send a group quote.', links: [{ label: 'Team training', href: '/team-training' }, { label: 'Get a team quote', href: '/team-training#quote' }], chips: ['Short courses', 'Certificates', 'Contact us'] };
     case 'certificate':
       return { text: 'Every course ends with a BrandBay Certificate of Completion or Attendance. These are BrandBay certificates and are not national qualifications.', links: [{ label: 'Courses', href: '/courses' }], chips: ['Short courses', 'Team training'] };
     case 'payment':
