@@ -18,10 +18,13 @@ const INTENTS = [
   { id: 'registration', words: [/\bpacra\b/, /\bzra\b/, /\bzppa\b/, /register (a |my )?(company|business)/, /company registration/, /\btax\b/, /compliance/] },
   { id: 'payment', words: [/\bpay(ment|ments)?\b/, /deposit/, /mobile money|\bmtn\b|airtel|zamtel/, /\binvoice\b/, /\bbank\b/] },
   { id: 'timeline', words: [/how long/, /turnaround/, /deliver/, /\bdays?\b/, /\bweeks?\b/, /\bdeadline\b/, /\bfast\b/, /\burgent/] },
+  { id: 'hours', words: [/\bopen(ing)?\b/, /\bhours?\b/, /\bclos(e|ed|ing)\b/, /what time/, /24\/?7/, /\b(sunday|saturday|monday|weekends?)\b/, /working hours/] },
   { id: 'contact', words: [/\bcontact\b/, /\bphone\b/, /\bcall\b/, /\bemail\b/, /whats-?app/, /\breach\b/, /\bnumber\b/, /\btalk to\b/, /human|agent|person|someone|speak to/] },
   { id: 'location', words: [/\bwhere\b/, /\baddress\b/, /\blocation\b/, /\boffice\b/, /\bvisit\b/, /\blusaka\b/, /copperbelt|mpongwe|cairo road/] },
   { id: 'thanks', words: [/\bthanks?\b/, /thank you/, /\bbye\b/, /\bgreat\b/, /\bcool\b/, /\bok(ay)?\b/] },
 ];
+
+const HOURS = 'Printing and other physical work: Monday to Saturday, 08:00 to 17:00.\nGraphic design and digital work: 24/7. Send your request any time and we will start on it.';
 
 const CHIPS = ['Packages and prices', 'Short courses', 'Team training', 'Get a quote', 'Contact us'];
 
@@ -75,9 +78,11 @@ function reply(question, settings = {}) {
       return { text: 'Services are billed 70% upfront and 30% on completion. Printing may need a higher deposit. We send Mobile Money and bank details once your order is confirmed.', links: [{ label: 'Terms', href: '/terms' }], chips: ['Packages and prices', 'Contact us'] };
     case 'timeline':
       return { text: 'Typical timelines: graphic design 3 to 7 working days, branding 5 to 14 working days, websites 1 to 4 weeks. Printing depends on quantity. Time starts once the deposit and content are received.', links: [{ label: 'Terms', href: '/terms' }], chips: ['Get a quote', 'Contact us'] };
+    case 'hours':
+      return { text: HOURS, links: contactLinks, chips: ['Get a quote', 'Contact us'] };
     case 'contact': {
       const bits = [settings.phone && `Phone/WhatsApp: ${settings.phone}`, settings.email && `Email: ${settings.email}`].filter(Boolean).join('\n');
-      return { text: `${bits || 'Use our contact page and we will reply.'}\nA team member will reply as soon as they can.`, links: contactLinks, chips: ['Packages and prices', 'Short courses'] };
+      return { text: `${bits || 'Use our contact page and we will reply.'}\n${HOURS}`, links: contactLinks, chips: ['Packages and prices', 'Short courses'] };
     }
     case 'location':
       return { text: `You can find us at ${settings.address_1 || 'Cairo Road, Lusaka'}${settings.address_2 ? ` and ${settings.address_2}` : ''}. Please message us before visiting so we can meet you.`, links: contactLinks, chips: ['Contact us', 'Get a quote'] };

@@ -529,3 +529,13 @@ test('chat assistant answers from site data and starts no session', async () => 
   assert.match(page, /data-chat-toggle/);
   assert.match(page, /\/js\/chatbot\.js/);
 });
+
+test('chat assistant gives the opening hours', async () => {
+  const ask = async (q) => (await fetch(`${base}/chat?q=${encodeURIComponent(q)}`)).json();
+  for (const q of ['what are your opening hours', 'are you open on saturday', 'do you work 24/7']) {
+    const a = await ask(q);
+    assert.match(a.text, /Monday to Saturday, 08:00 to 17:00/, q);
+    assert.match(a.text, /24\/7/, q);
+  }
+  assert.match((await ask('phone number')).text, /24\/7/);
+});
