@@ -417,6 +417,9 @@ html, body { overflow-x: clip; }
 .course-group > h2 { color: var(--gold); font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 0; }
 .course-grid { grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem; }
 
+.team-banner { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; flex-wrap: wrap; margin-top: 2.5rem; padding: 1.2rem 1.5rem; border: 2px solid var(--gold); border-radius: 16px; background: rgba(227, 180, 0, 0.1); color: #fff; text-decoration: none; }
+.team-banner strong { color: var(--gold); }
+.team-banner:hover { background: rgba(227, 180, 0, 0.18); }
 .course-grid { align-items: start; gap: 1rem; }
 .mini-card { background: #fff; color: var(--ink); border-radius: 16px; padding: 1.1rem 1.2rem; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32); transition: transform 0.35s var(--ease-spring), box-shadow 0.35s; }
 .mini-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--gold), 0 20px 44px rgba(0, 0, 0, 0.4); }

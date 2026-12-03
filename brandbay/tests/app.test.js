@@ -504,3 +504,11 @@ test('team training page lists the one-week workshops and a quote request become
   assert.match(row.description, /Participants: 25/);
   assert.match(row.description, /Cyber Security Awareness Week/);
 });
+
+test('team training is linked from the menu, footer and courses page', async () => {
+  const courses = await (await fetch(`${base}/courses`)).text();
+  assert.match(courses, /class="team-banner" href="\/team-training"/);
+  assert.match(courses, /<a href="\/team-training"[^>]*>Team training<\/a>/);
+  const home = await (await fetch(`${base}/`)).text();
+  assert.match(home, /href="\/team-training"/);
+});
