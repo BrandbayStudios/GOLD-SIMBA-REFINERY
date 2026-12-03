@@ -68,6 +68,7 @@ router.get('/about', (req, res) => {
 
 const packages = () => all('SELECT * FROM packages WHERE published = 1 ORDER BY sort_order, price, id');
 const courses = require('../courses');
+const chatbot = require('../chatbot');
 const packageService = (p) => `Package — ${p.name} (from ${lib.moneyShort(p.price)})`;
 
 // Short, shareable link for business cards, WhatsApp and emails: brandbaystudios.online/review
@@ -85,6 +86,14 @@ router.get('/packages', (req, res) => {
     packages: list,
     websites: all("SELECT * FROM projects WHERE published = 1 AND category = 'Website Design' ORDER BY sort_order, id LIMIT 3"),
   });
+});
+
+const chatLimiter = rateLimit({ windowMs: 60 * 1000, limit: process.env.NODE_ENV === 'test' ? 1000 : 40, standardHeaders: 'draft-7', legacyHeaders: false, message: { text: 'You are sending messages very quickly. Please wait a moment.', links: [], chips: [] } });
+
+// Chat assistant: read-only, answered from site data. Starts no session.
+router.get('/chat', chatLimiter, (req, res) => {
+  const question = lib.clean(req.query.q, 200);
+  res.set('Cache-Control', 'no-store').json(question ? chatbot.reply(question, res.locals.settings) : { text: '', links: [], chips: chatbot.CHIPS });
 });
 
 router.get('/courses', (req, res) => {

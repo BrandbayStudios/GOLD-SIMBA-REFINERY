@@ -512,3 +512,20 @@ test('team training is linked from the menu, footer and courses page', async () 
   const home = await (await fetch(`${base}/`)).text();
   assert.match(home, /href="\/team-training"/);
 });
+
+test('chat assistant answers from site data and starts no session', async () => {
+  const ask = async (q) => (await fetch(`${base}/chat?q=${encodeURIComponent(q)}`)).json();
+  const price = await ask('how much is a logo package');
+  assert.match(price.text, /from K1,500/);
+  assert.ok(price.links.some((l) => l.href === '/packages'));
+  assert.match((await ask('what courses do you teach')).text, /Graphic Design Basics/);
+  assert.ok((await ask('training for our staff')).links.some((l) => l.href === '/team-training'));
+  assert.match((await ask('How do I pay?')).text, /70%/);
+  assert.match((await ask('phone number')).text, /\+260972015689/);
+  assert.ok((await ask('asdfgh')).chips.length > 0);
+  const res = await fetch(`${base}/chat?q=hello`);
+  assert.equal(res.headers.get('set-cookie'), null);
+  const page = await (await fetch(`${base}/`)).text();
+  assert.match(page, /data-chat-toggle/);
+  assert.match(page, /\/js\/chatbot\.js/);
+});
